@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>App Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0c0e;
+    --surface: #141418;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0eee8;
+    --muted: #6b6870;
+    --accent: #c8f060;
+    --accent2: #60c8f0;
+    --tag: rgba(200,240,96,0.1);
+    --font: 'Sora', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 58px;
+    background: rgba(12,12,14,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 1.6rem; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .status-dot {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--muted);
+    font-family: var(--mono);
+  }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 6px #4ade80;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(200,240,96,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    background: var(--tag);
+    border: 1px solid rgba(200,240,96,0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    display: inline-block;
+    animation: fadeUp .6s ease both;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    max-width: 700px;
+    animation: fadeUp .6s ease .1s both;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 440px;
+    margin: 1.4rem auto 0;
+    animation: fadeUp .6s ease .2s both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 2.4rem;
+    animation: fadeUp .6s ease .3s both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent);
+    color: #0c0c0e;
+    font-family: var(--font);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: opacity .2s, transform .2s;
+  }
+  .btn-primary:hover { opacity: .88; transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.03); }
+
+  .stats {
+    display: flex; gap: 3rem; justify-content: center;
+    margin-top: 3.5rem;
+    animation: fadeUp .6s ease .4s both;
+  }
+  .stat { text-align: center; }
+  .stat-val {
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--accent); display: block;
+  }
+  .stat-label {
+    font-size: 12px; color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; max-width: 860px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  section h2 {
+    font-size: 1.8rem; font-weight: 700; margin-bottom: 2.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1rem; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: rgba(255,255,255,0.13); transform: translateY(-2px); }
+  .card-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+  .card-icon { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+  .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .card a {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+    font-family: var(--mono);
+  }
+  .card a:hover { text-decoration: underline; }
+
+  /* WHY US */
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 1rem; }
+  .pillar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem;
+  }
+  .pillar-icon { font-size: 1.3rem; margin-bottom: 0.6rem; display: block; }
+  .pillar h4 { font-size: 14px; font-weight: 600; margin-bottom: 0.3rem; }
+  .pillar p { font-size: 13px; color: var(--muted); }
+
+  /* FAQ */
+  .faq-list { display: flex; flex-direction: column; gap: 0; }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-item:first-child { border-top: 1px solid var(--border); }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    padding: 1.1rem 0;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem;
+  }
+  .faq-q .icon {
+    color: var(--muted);
+    font-size: 1.1rem;
+    transition: transform .25s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .icon { transform: rotate(45deg); color: var(--accent); }
+  .faq-a {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height .3s ease, padding .3s ease;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding-bottom: 1.1rem; }
+
+  /* CTA BAND */
+  .cta-band {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 0 auto;
+    max-width: 860px;
+  }
+  .cta-band p { color: var(--muted); font-size: 14px; margin-bottom: 1.4rem; }
+  .cta-band h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+
+  /* LEGAL SECTION */
+  .legal-header {
+    min-height: 50vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 3rem;
+    border-top: 1px solid var(--border);
+  }
+  .legal-header h2 { font-size: clamp(2rem,4vw,3rem); font-weight: 700; margin-bottom: 0.5rem; }
+  .legal-header p { color: var(--muted); max-width: 420px; font-size: 14px; }
+  .meta-pills {
+    display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center;
+    margin-top: 1.2rem;
+  }
+  .pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .accordion-group { max-width: 860px; margin: 0 auto; padding: 0 2rem 4rem; }
+  .accordion-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    margin-top: 2.5rem;
+  }
+  .acc-item { border-bottom: 1px solid var(--border); }
+  .acc-item:first-of-type { border-top: 1px solid var(--border); }
+  .acc-q {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    padding: 1rem 0;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .acc-q .icon { color: var(--muted); transition: transform .25s; }
+  .acc-item.open .acc-q .icon { transform: rotate(45deg); color: var(--accent); }
+  .acc-a {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height .3s ease, padding .3s;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .acc-item.open .acc-a { max-height: 400px; padding-bottom: 1rem; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 1rem;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+  .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .stats { gap: 1.5rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">// AppSupport</a>
+  <div class="nav-links">
+    <a href="#support">Support</a>
+    <a href="#legal">Terms & Privacy</a>
+  </div>
+  <div class="status-dot"><span class="dot"></span> All systems normal</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-tag">SUPPORT CENTER · 2026</span>
+  <h1>Help when you <span>need it.</span></h1>
+  <p>Having an issue with the app? We're real people — not bots. Write to us and we'll fix it fast.</p>
+  <div class="hero-btns">
+    <a href="mailto:mohammedlaabouli@gmail.com" class="btn-primary">✉ Email Us</a>
+    <a href="#faq" class="btn-ghost">Browse FAQ ↓</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="stat-val">24h</span><span class="stat-label">Response time</span></div>
+    <div class="stat"><span class="stat-val">100%</span><span class="stat-label">Issues resolved</span></div>
+    <div class="stat"><span class="stat-val">🍎</span><span class="stat-label">iOS · App Store</span></div>
+  </div>
+</div>
+
+<!-- SUPPORT CHANNELS -->
+<section id="support">
+  <div class="section-label">// pick your channel</div>
+  <h2>How can we help?</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card-num">01 —</div>
+      <span class="card-icon">📬</span>
+      <h3>Email Support</h3>
+      <p>Got a bug, an account issue, or need help? Send us a message and we'll get back to you personally within 24 hours.</p>
+      <a href="mailto:mohammedlaabouli@gmail.com">Write to us →</a>
+    </div>
+    <div class="card">
+      <div class="card-num">02 —</div>
+      <span class="card-icon">🛡️</span>
+      <h3>Privacy Policy</h3>
+      <p>We only collect what we need. Read exactly how your data is handled — no legal jargon, just plain facts.</p>
+      <a href="#privacy">Read Policy →</a>
+    </div>
+    <div class="card">
+      <div class="card-num">03 —</div>
+      <span class="card-icon">📋</span>
+      <h3>Terms of Use</h3>
+      <p>Fair, simple, and transparent terms designed to protect you. Read them anytime, no fine print.</p>
+      <a href="#terms">Read Terms →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <p>✉️ Contact Us Directly</p>
+  <h2>We respond within 24 hours · Mon–Sat</h2>
+  <p style="margin-bottom:1.4rem;">Real human support, no bots.</p>
+  <a href="mailto:mohammedlaabouli@gmail.com" class="btn-primary">✉ Contact Us</a>
+</div>
+
+<!-- WHY US -->
+<section>
+  <div class="section-label">// built with care</div>
+  <h2>Why us?</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <span class="pillar-icon">⚡</span>
+      <h4>Fast Responses</h4>
+      <p>We reply within 24 hours on weekdays — often much faster.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">🔒</span>
+      <h4>Privacy First</h4>
+      <p>We collect only what we need. Your data is never sold.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">🍎</span>
+      <h4>App Store Trusted</h4>
+      <p>Reviewed and approved by Apple for quality and safety.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">🧑‍💻</span>
+      <h4>Human Support</h4>
+      <p>You talk to a real person. Every single time. No bots.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-label">// quick answers</div>
+  <h2>FAQ</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q">How long until I get a reply? <span class="icon">+</span></button>
+      <div class="faq-a">We aim to respond within 24 hours on business days. Add "URGENT" to your subject line if it's time-sensitive.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do I request a refund? <span class="icon">+</span></button>
+      <div class="faq-a">App Store purchases are managed by Apple. Visit reportaproblem.apple.com to submit a refund request. You can also email us and we'll guide you through it.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do I report a bug? <span class="icon">+</span></button>
+      <div class="faq-a">Email us your device model, iOS version, and the steps that caused the bug. A screenshot or screen recording helps a lot and speeds up the fix.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do I cancel my subscription? <span class="icon">+</span></button>
+      <div class="faq-a">Go to Settings → Your Name → Subscriptions on your iPhone, find the app, and tap Cancel Subscription. Refunds are handled directly through Apple.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you collect personal data? <span class="icon">+</span></button>
+      <div class="faq-a">Only the minimum needed to run the app. Read our Privacy Policy for a full breakdown. We never sell data to anyone.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do I delete my account and data? <span class="icon">+</span></button>
+      <div class="faq-a">Email us with the subject "Delete My Account" and we'll permanently remove your account and all associated data within 7 days.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STILL NEED HELP -->
+<div class="cta-band">
+  <p>// We read every single message. Write to us.</p>
+  <h2>Still need help?</h2>
+  <br>
+  <a href="mailto:mohammedlaabouli@gmail.com" class="btn-primary">✉ Send Email →</a>
+</div>
+
+<!-- LEGAL HEADER -->
+<div class="legal-header" id="legal">
+  <span class="hero-tag" style="animation:none">LEGAL · 2026</span>
+  <h2>Terms & Privacy.</h2>
+  <p>Plain language policies. We keep it honest and clear — no 50-page documents, no tricks.</p>
+  <div class="meta-pills">
+    <span class="pill">📅 Effective: January 1, 2025</span>
+    <span class="pill">✏️ Last Updated: March 2025</span>
+  </div>
+</div>
+
+<!-- TERMS -->
+<div class="accordion-group" id="terms">
+  <div class="accordion-title">Terms of Use</div>
+
+  <div class="acc-item">
+    <button class="acc-q">01 — Acceptance of Terms <span class="icon">+</span></button>
+    <div class="acc-a">By downloading or using this App, you agree to these Terms. If you don't agree, please don't use it. Continued use after any update means you accept the revised terms.</div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-q">02 — Use of the App <span class="icon">+</span></button>
+    <div class="acc-a">For personal, non-commercial use only. You must not reverse-engineer, copy, resell, or misuse the app in any way that's unlawful or harmful. Violations may result in account termination.</div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-q">03 — Purchases & Payments <span class="icon">+</span></button>
+    <div class="acc-a">In-app purchases and subscriptions are handled securely by Apple. We never store your payment details. Subscriptions auto-renew unless cancelled at least 24 hours before the renewal date.</div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-q">04 — Refund Policy <span class="icon">+</span></button>
+    <div class="acc-a">Refunds are governed by Apple's policy. Visit reportaproblem.apple.com to request one. You can also <a href="mailto:mohammedlaabouli@gmail.com" style="color:var(--accent)">contact us</a> and we'll help guide you.</div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-q">05 — Limitation of Liability <span class="icon">+</span></button>
+    <div class="acc-a">The app is provided "as is." We're not liable for indirect or consequential damages. Our total liability for any claim won't exceed the amount you paid us in the past 12 months.</div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-q">06 — Changes to Terms <span class="icon">+</span></button>
+    <div class="acc-a">We may update these terms at any time. Significant changes will be communicated via an in-app notice. Continued use after the update means you accept the new terms.</div>
+  </div>
+
+  <!-- PRIVACY -->
+  <div class="accordion-title" id="privacy" style="margin-top:3rem">Privacy Policy</div>
+
+  <div class="acc-item">
+    <button class="acc-q">01 — What We Collect <span class="icon">+</span></button>
+    <div class="acc-a">We may collect your email (if you contact support), device type and OS version (for technical help), and anonymous crash reports and usage stats to improve the app. Nothing more.</div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-q">02 — What We Never Collect <span class="icon">+</span></button>
+    <div class="acc-a">We never collect your location, contacts, photos, phone number, or any sensitive personal data. We never collect anything for advertising or marketing purposes.</div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-q">03 — Your Rights <span class="icon">+</span></button>
+    <div class="acc-a">You can request access to your data, ask us to correct or delete it, or opt out of any communications at any time. <a href="mailto:mohammedlaabouli@gmail.com" style="color:var(--accent)">Contact us</a> and we'll respond within 30 days.</div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-q">04 — No Data Sales. Ever. <span class="icon">+</span></button>
+    <div class="acc-a">We do not sell, rent, or trade your personal information to any third party. Full stop. This is a firm commitment with zero exceptions.</div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-q">05 — Contact for Privacy <span class="icon">+</span></button>
+    <div class="acc-a">Any privacy requests or questions — <a href="mailto:mohammedlaabouli@gmail.com" style="color:var(--accent)">reach out here</a>. We respond within 5 business days.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 All rights reserved.</span>
+  <div class="footer-links">
+    <a href="#support">Support</a>
+    <a href="#legal">Terms & Privacy</a>
+    <a href="mailto:mohammedlaabouli@gmail.com">Contact Us</a>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#terms">Terms of Use</a>
+  </div>
+</footer>
+
+<script>
+  // FAQ toggles
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Accordion toggles
+  document.querySelectorAll('.acc-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.acc-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.acc-item.open').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
